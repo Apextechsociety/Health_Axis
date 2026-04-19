@@ -328,15 +328,48 @@ class AdminController extends Controller
         return view('admin.appointment', compact('appointments', 'franchise'));
     }
 
-    public function payment()
+    public function payment(Request $request)
     {
+        $query = Payment::with('appointment.franchise');
 
-        $payments = Payment::all();
+        // Status Filter
+        if ($request->status) {
+            $query->where('payment_status', $request->status);
+        }
 
+        // Date Range Filter
+        if ($request->start_date && $request->end_date) {
+            $query->whereBetween('payment_date', [$request->start_date, $request->end_date]);
+        }
+
+        // Amount Range Filter
+        if ($request->min_amount) {
+            $query->where('amount', '>=', $request->min_amount);
+        }
+        if ($request->max_amount) {
+            $query->where('amount', '<=', $request->max_amount);
+        }
+
+        // Transaction ID Search
+        if ($request->search) {
+            $query->where('Transaction_id', 'like', '%' . $request->search . '%');
+        }
+
+        // NEW: Pathology Name Filter
+        if ($request->pathology) {
+            $query->whereHas('appointment.franchise', function ($q) use ($request) {
+                $q->where('lab_name', 'like', '%' . $request->pathology . '%');
+            });
+        }
+
+        $payments = $query->get();
+
+        // Stats (keep separate, not filtered unless you want)
         $totalRevenue = Payment::where('payment_status', 'successful')->sum('amount');
         $successfulTransactions = Payment::where('payment_status', 'successful')->count();
         $failedTransactions = Payment::where('payment_status', 'failed')->count();
         $pendingTransactions = Payment::where('payment_status', 'pending')->count();
+
         return view('admin.payment', compact(
             'payments',
             'totalRevenue',

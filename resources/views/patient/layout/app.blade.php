@@ -140,6 +140,13 @@
                                 </a>
                             </li>
 
+                            <li class="nav-item mb-2">
+                                <a href="{{route('test.comparion')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.Pathlab') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-search me-2"></i>
+                                    <p>Check Test</p>
+                                </a>
+                            </li>
+
                             <!-- Tests Management -->
                             <li class="nav-item mb-2">
                                 <a href="#" class="nav-link d-flex align-items-center justify-content-between">

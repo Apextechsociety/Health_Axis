@@ -1035,7 +1035,7 @@
 </main>
 
 <div class="fab-container">
-    <a href="https://wa.me/919876543210" target="_blank" class="fab-btn text-decoration-none">
+    <a href="https://wa.me/9045060356" target="_blank" class="fab-btn text-decoration-none">
         <i class="fab fa-whatsapp"></i>
     </a>
 </div>

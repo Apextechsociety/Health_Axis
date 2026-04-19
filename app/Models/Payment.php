@@ -19,6 +19,6 @@ class Payment extends Model
 
     public function appointment()
     {
-        return $this->hasOne(Appointment::class, 'payment_id', 'payment_id');
+        return $this->belongsTo(Appointment::class, 'payment_id', 'payment_id');
     }
 }

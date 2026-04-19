@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use App\Models\TestReport;
 use App\Models\Report;
 use App\Models\TestResult;
+use App\Models\TestMaster;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -42,7 +43,7 @@ class FranchiseController extends Controller
             'franchise_scanner' => $franchise->franchise_scanner,
         ];
 
-        $reporttemplate = ReportTemplate::where('franchise_id', $franchiseId)->first();
+        $reporttemplate = ReportTemplate::where('franchises_id', $franchiseId)->first();
 
         // Get total tests uploaded by this franchise
         $totalTests = Test::where('franchise_id', $franchiseId)->count();
@@ -144,18 +145,22 @@ class FranchiseController extends Controller
     {
         $franchiseId = Auth::guard('franchise')->user()->id;
 
-        $tests = Test::where('franchise_id', $franchiseId)->get();
+        $tests = Test::where('franchise_id', $franchiseId)
+            ->with('testmaster')
+            ->get();
         return view('franchise.test_list', compact('tests'));
     }
 
     public function addtest()
     {
-        return view('franchise.add-test');
+        $testMasters = TestMaster::where('is_active', 1)->get();
+        return view('franchise.add-test', compact('testMasters'));
     }
 
     public function storeFranchiseTest(Request $request)
     {
         $request->validate([
+            'test_master_id' => 'required|exists:test_masters,id',
             'test_name' => 'required|string|max:255',
             'test_description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
@@ -166,6 +171,7 @@ class FranchiseController extends Controller
 
         Test::create([
             'franchise_id' => $franchiseId,
+            'test_master_id' => $request->test_master_id,
             'test_name' => $request->test_name,
             'test_description' => $request->test_description,
             'price' => $request->price,
@@ -178,12 +184,15 @@ class FranchiseController extends Controller
     public function edittest($id)
     {
         $test = Test::findOrFail($id);
-        return view('franchise.edit-test', compact('test'));
+        $testMasters = TestMaster::where('is_active', 1)->get();
+
+        return view('franchise.edit-test', compact('test', 'testMasters'));
     }
 
     public function updatetest(Request $request, $id)
     {
         $request->validate([
+            'test_master_id' => 'required|exists:test_masters,id',
             'test_name' => 'required|string|max:255',
             'test_description' => 'nullable|string',
             'price' => 'required|numeric',
@@ -191,6 +200,7 @@ class FranchiseController extends Controller
 
         $test = Test::findOrFail($id);
         $test->update([
+            'test_master_id' => $request->test_master_id,
             'test_name' => $request->test_name,
             'test_description' => $request->test_description,
             'price' => $request->price,
@@ -312,7 +322,7 @@ class FranchiseController extends Controller
         $franchiseId = Auth::guard('franchise')->id();
 
         // Check if there is already a template uploaded
-        $existingTemplate = ReportTemplate::where('franchise_id', $franchiseId)->first();
+        $existingTemplate = ReportTemplate::where('franchises_id', $franchiseId)->first();
 
         if ($existingTemplate) {
             // Check if the header image exists before deleting
@@ -331,7 +341,7 @@ class FranchiseController extends Controller
 
         // Save the new file paths in the database
         ReportTemplate::create([
-            'franchise_id' => $franchiseId,
+            'franchises_id' => $franchiseId,
             'header_image' => $headerImagePath,
             'footer_image' => $footerImagePath,
         ]);
@@ -506,7 +516,7 @@ class FranchiseController extends Controller
             'report_name' => $request->report_name,
         ]);
 
-    
+
 
         foreach ($request->tests as $test) {
             TestResult::create([
@@ -572,7 +582,7 @@ class FranchiseController extends Controller
         $appointment = Appointment::with('patient')->findOrFail($appointmentId);
         $report = Report::where('appointment_id', $appointmentId)->firstOrFail();
         $testResults = TestResult::where('report_id', $report->id)->get();
-        $template = ReportTemplate::where('franchise_id', $franchiseId)->first();
+        $template = ReportTemplate::where('franchises_id', $franchiseId)->first();
 
         return view('franchise.reportview', compact('appointment', 'report', 'testResults', 'template'));
     }
@@ -583,10 +593,50 @@ class FranchiseController extends Controller
         $appointment = Appointment::with('patient')->findOrFail($appointmentId);
         $report = Report::where('appointment_id', $appointmentId)->firstOrFail();
         $testResults = TestResult::where('report_id', $report->id)->get();
-        $template = ReportTemplate::where('franchise_id', $franchiseId)->first();
+        $template = ReportTemplate::where('franchises_id', $franchiseId)->first();
         $pdf = Pdf::loadView('pdf.report-pdf', compact('report', 'appointment', 'testResults', 'template'))
             ->setPaper('A4', 'portrait');
 
         return $pdf->download('Medical_Report_' . $appointment->id . '.pdf');
+    }
+
+    public function shareOnWhatsapp($appointmentId)
+    {
+        $franchiseId = Auth::guard('franchise')->user()->id;
+
+        $appointment = Appointment::with('patient')->findOrFail($appointmentId);
+        $report = Report::where('appointment_id', $appointmentId)->firstOrFail();
+        $testResults = TestResult::where('report_id', $report->id)->get();
+        $template = ReportTemplate::where('franchises_id', $franchiseId)->first();
+
+        // ✅ Generate PDF
+        $fileName = 'reports/Medical_Report_' . $appointment->id . '.pdf';
+
+        $pdf = Pdf::loadView('pdf.report-pdf', compact('report', 'appointment', 'testResults', 'template'))
+            ->setPaper('A4', 'portrait');
+
+        Storage::disk('public')->put($fileName, $pdf->output());
+
+        // ✅ Public URL
+        $url = asset('storage/' . $fileName);
+
+        // ✅ Clean phone number
+        $phone = preg_replace('/[^0-9]/', '', $appointment->patient->contact);
+
+        if (!$phone) {
+            return back()->with('error', 'No contact number found');
+        }
+
+        // ✅ Message
+        $message = urlencode(
+            "Hello {$appointment->patient->name},\n\n" .
+                "Your medical report is ready.\n" .
+                "Download here:\n{$url}\n\nStay healthy!"
+        );
+
+        // ✅ WhatsApp URL
+        $whatsappUrl = "https://wa.me/91{$phone}?text={$message}";
+
+        return redirect($whatsappUrl);
     }
 }

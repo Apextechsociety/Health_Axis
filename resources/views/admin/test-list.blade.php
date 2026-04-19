@@ -14,6 +14,7 @@
                         <th>Test ID</th>
                         <th>Franchise</th>
                         <th>Test Name</th>
+                        <th>Test Category</th>
                         <th class="d-none d-md-table-cell">Description</th>
                         <th>Price (₹)</th>
                         <th>Action</th>
@@ -28,6 +29,7 @@
                             <div class="small text-muted">{{ $test->franchise->lab_name ?? 'N/A' }}</div>
                         </td>
                         <td>{{ $test->test_name }}</td>
+                        <td>{{ $test->testmaster->test_name}}</td>
                         <td class="d-none d-md-table-cell">{{ Str::limit($test->test_description, 40) }}</td>
                         <td>₹{{ $test->price }}</td>
                         <td>

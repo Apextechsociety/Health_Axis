@@ -12,6 +12,7 @@ class Test extends Model
 
     protected $fillable = [
         'franchise_id',
+        'test_master_id',
         'test_name',
         'test_description',
         'price',
@@ -26,5 +27,10 @@ class Test extends Model
     public function franchiseDetails()
     {
         return $this->belongsTo(Franchise::class, 'franchise_id');
+    }
+
+    public function testmaster()
+    {
+        return $this->belongsTo(TestMaster::class, 'test_master_id');
     }
 }

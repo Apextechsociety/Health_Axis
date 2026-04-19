@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\FranchiseLoginController;
 use App\Http\Controllers\Auth\PatientLoginController;
 use App\Http\Controllers\FranchiseController;
+use App\Http\Controllers\TestMasterController;
+use App\Http\Controllers\TestComparisonController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -54,6 +56,7 @@ Route::middleware('role:admin')->group(function () {
     Route::get('/admin/testimonials/edit/{id}', [AdminController::class, 'edittestimonial'])->name('admin.testimonial.edit');
     Route::put('/admin/testimonials/update/{id}', [AdminController::class, 'updatetestimonial'])->name('admin.testimonial.update');
     Route::delete('/admin/testimonials/delete/{id}', [AdminController::class, 'deletetestimonial'])->name('admin.testimonials.delete');
+    Route::resource('admin/test-master', TestMasterController::class);
    
 });
 
@@ -89,6 +92,8 @@ Route::middleware('role:franchise')->group(function () {
     Route::get('/franchise/dashboard/Add/Patients', [FranchiseController::class, 'addpatients'])->name('franchise.addpatients');
     Route::post('/franchise/dashboard/Adding/Patients', [FranchiseController::class, 'patientstore'])->name('franchise.Patient.store');
     Route::get('/franchise/report/download/{appointment}', [FranchiseController::class, 'downloadReport'])->name('franchise.report.download');
+    Route::get('/franchise/report/share/{id}', [FranchiseController::class, 'shareOnWhatsapp'])
+    ->name('franchise.report.share');
 
 });
 
@@ -114,7 +119,7 @@ Route::middleware('role:patients')->group(function () {
     Route::get('/patient/dashboard/Trasaction', [patientcontoller::class, 'transactionHistory'])->name('patient.payment');
     Route::get('/patient/report/view/{appointmentId}', [patientcontoller::class, 'viewReport'])->name('patient.report.view');
     Route::get('/report/download/{appointmentId}', [patientcontoller::class, 'downloadReport'])->name('download.report');
-
+    Route::get('/test/comparion', [TestComparisonController::class, 'index'])->name('test.comparion');
     
 });
 

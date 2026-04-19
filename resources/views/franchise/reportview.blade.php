@@ -33,7 +33,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <p><strong>Patient Name:</strong> {{ $appointment->patient->name ?? 'N/A' }}</p>
-                        <p><strong>Age:</strong> {{ \Carbon\Carbon::parse($appointment->patient->date_of_birth)->age }} Years</p>
+                        <p><strong>Age:</strong> {{ \Carbon\Carbon::parse($appointment->patient->date_of_birth)->age }}
+                            Years</p>
                         <p><strong>Gender:</strong> {{ $appointment->patient->gender ?? 'N/A' }}</p>
                         <p><strong>Contact Number:</strong> {{ $appointment->patient->contact ?? 'N/A' }}</p>
                         <p><strong>Test Name:</strong> {{ $report->report_name ?? 'N/A' }}</p>
@@ -42,8 +43,10 @@
                         <p><strong>Report ID:</strong> #{{ $report->id }}</p>
                         <p><strong>Report Date:</strong> {{ $report->created_at->format('d-m-Y') }}</p>
                         <p><strong>Appointment ID:</strong> #{{ $appointment->appointment_id ?? 'N/A' }}</p>
-                        <p><strong>Appointment Date:</strong> {{ \Carbon\Carbon::parse($appointment->created_at)->format('d-m-Y') }}</p>
-                        <p><strong>Transaction ID:</strong> {{ $appointment->payment->Transaction_id ?? 'No payment found' }}</p>
+                        <p><strong>Appointment Date:</strong> {{
+                            \Carbon\Carbon::parse($appointment->created_at)->format('d-m-Y') }}</p>
+                        <p><strong>Transaction ID:</strong> {{ $appointment->payment->Transaction_id ?? 'No payment
+                            found' }}</p>
                     </div>
                 </div>
             </div>
@@ -105,7 +108,11 @@
         @endif
     </div>
 
+
     <div class="text-center mt-4 mb-3 no-print">
+        <a href="{{ route('franchise.report.share', $appointment->appointment_id) }}" class="btn btn-success ms-2">
+            <i class="fab fa-whatsapp me-2"></i>Share to Patient
+        </a>
         <a href="{{ route('franchise.report.download', $appointment->appointment_id) }}" class="btn btn-primary">
             <i class="fas fa-download me-2"></i>Download Report as PDF
         </a>
@@ -141,7 +148,8 @@
     .fixed-header,
     .fixed-footer {
         width: 100%;
-        height: 350px; /* Fixed height */
+        height: 350px;
+        /* Fixed height */
         position: fixed;
         left: 0;
         right: 0;
@@ -149,7 +157,7 @@
     }
 
     .fixed-header,
-    .fixed-footer{
+    .fixed-footer {
         display: none;
     }
 </style>

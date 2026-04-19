@@ -3,13 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ReportTemplate extends Model
 {
-    protected $fillable = ['franchise_id', 'header_image', 'footer_image'];
+    use HasFactory;
+
+    protected $fillable = [
+        'franchises_id',
+        'header_image',
+        'footer_image',
+    ];
 
     public function franchise()
     {
-        return $this->belongsTo(Franchise::class);
+        return $this->belongsTo(Franchise::class, 'franchises_id');
     }
 }

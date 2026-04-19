@@ -84,52 +84,58 @@
                     <i class="fas fa-filter me-1 text-primary"></i>
                     Filter Transactions
                 </h5>
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#filterCollapse">
                     <i class="fas fa-sliders-h me-1"></i> Filters
                 </button>
             </div>
         </div>
-        
+
         <div class="collapse show" id="filterCollapse">
             <div class="card-body bg-light">
-                <form id="transactionFilterForm" class="row g-3">
+                <form method="GET" action="{{ route('admin.payment') }}" class="row g-3">
                     <div class="col-md-3">
                         <label for="statusFilter" class="form-label">Payment Status</label>
-                        <select class="form-select" id="statusFilter">
+                        <select class="form-select" id="statusFilter" name="status">
                             <option value="">All Statuses</option>
                             <option value="successful">Successful</option>
                             <option value="pending">Pending</option>
                             <option value="failed">Failed</option>
                         </select>
                     </div>
-                    
-                    <div class="col-md-3">
+
+                    <div class="col-md-4">
                         <label for="dateRangeFilter" class="form-label">Date Range</label>
                         <div class="input-group">
-                            <input type="date" class="form-control" id="startDate">
+                            <input type="date" class="form-control" id="startDate" name="start_date">
                             <span class="input-group-text">to</span>
-                            <input type="date" class="form-control" id="endDate">
+                            <input type="date" class="form-control" id="endDate" name="end_date">
                         </div>
                     </div>
-                    
-                    <div class="col-md-3">
+
+                    <div class="col-md-4">
                         <label for="amountFilter" class="form-label">Amount Range</label>
                         <div class="input-group">
                             <span class="input-group-text">₹</span>
-                            <input type="number" class="form-control" id="minAmount" placeholder="Min">
+                            <input type="number" class="form-control" id="minAmount" placeholder="Min" name="min_amount">
                             <span class="input-group-text">-</span>
-                            <input type="number" class="form-control" id="maxAmount" placeholder="Max">
+                            <input type="number" class="form-control" id="maxAmount" placeholder="Max" name="max_amount">
                         </div>
                     </div>
-                    
+
+                    <div class="col-md-3">
+                        <label class="form-label">Pathology Name</label>
+                        <input type="text" class="form-control" id="pathologyFilter" placeholder="Enter lab name" name="pathology">
+                    </div>
+
                     <div class="col-md-3">
                         <label for="searchFilter" class="form-label">Search</label>
-                        <input type="text" class="form-control" id="searchFilter" placeholder="Transaction ID...">
+                        <input type="text" class="form-control" id="searchFilter" placeholder="Transaction ID..." name="search">
                     </div>
-                    
+
                     <div class="col-12">
                         <div class="d-flex gap-2">
-                            <button type="button" id="applyFilters" class="btn btn-primary">
+                            <button type="submit" id="applyFilters" class="btn btn-primary">
                                 <i class="fas fa-search me-1"></i> Apply Filters
                             </button>
                             <button type="reset" id="resetFilters" class="btn btn-outline-secondary">
@@ -156,6 +162,7 @@
                     <thead class="table-light">
                         <tr>
                             <th>Payment ID</th>
+                            <th>Pathology Name</th>
                             <th>Transaction ID</th>
                             <th>Amount</th>
                             <th>Status</th>
@@ -164,49 +171,52 @@
                     </thead>
                     <tbody>
                         @forelse($payments as $payment)
-                        <tr 
-                            data-status="{{ $payment->payment_status }}"
-                            data-amount="{{ $payment->amount }}"
+                        <tr data-status="{{ $payment->payment_status }}" data-amount="{{ $payment->amount }}"
                             data-date="{{ \Carbon\Carbon::parse($payment->payment_date)->format('Y-m-d') }}"
                             data-id="{{ strtolower($payment->Transaction_id) }}">
 
-                                <td>
-                                    <span class="fw-medium">{{ $payment->payment_id }}</span>
-                                </td>
-                                <td>
-                                    <span class="fw-medium">{{ $payment->Transaction_id }}</span>
-                                </td>
-                                <td>
-                                    <strong>₹{{ number_format($payment->amount, 2) }}</strong>
-                                </td>
-                                <td>
-                                    @php
-                                        $statusClass = [
-                                            'successful' => 'bg-success',
-                                            'pending' => 'bg-warning text-dark',
-                                            'failed' => 'bg-danger',
-                                        ];
-                                        $badgeClass = $statusClass[$payment->payment_status] ?? 'bg-secondary';
-                                    @endphp
-                                    <span class="badge {{ $badgeClass }}">
-                                        {{ ucfirst($payment->payment_status) }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <div>{{ \Carbon\Carbon::parse($payment->payment_date)->format('M d, Y') }}</div>
-                                    <small class="text-muted">{{ \Carbon\Carbon::parse($payment->payment_date)->format('h:i A') }}</small>
-                                </td>
-                            </tr>
+                            <td>
+                                <span class="fw-medium">{{ $payment->payment_id }}</span>
+                            </td>
+                            <td>
+                                <span class="fw-medium">{{ $payment->appointment?->franchise?->lab_name ?? 'N/A'
+                                    }}</span>
+                            </td>
+                            <td>
+                                <span class="fw-medium">{{ $payment->Transaction_id }}</span>
+                            </td>
+                            <td>
+                                <strong>₹{{ number_format($payment->amount, 2) }}</strong>
+                            </td>
+                            <td>
+                                @php
+                                $statusClass = [
+                                'successful' => 'bg-success',
+                                'pending' => 'bg-warning text-dark',
+                                'failed' => 'bg-danger',
+                                ];
+                                $badgeClass = $statusClass[$payment->payment_status] ?? 'bg-secondary';
+                                @endphp
+                                <span class="badge {{ $badgeClass }}">
+                                    {{ ucfirst($payment->payment_status) }}
+                                </span>
+                            </td>
+                            <td>
+                                <div>{{ \Carbon\Carbon::parse($payment->payment_date)->format('M d, Y') }}</div>
+                                <small class="text-muted">{{ \Carbon\Carbon::parse($payment->payment_date)->format('h:i
+                                    A') }}</small>
+                            </td>
+                        </tr>
                         @empty
-                            <tr>
-                                <td colspan="7" class="text-center py-5">
-                                    <div class="d-flex flex-column align-items-center">
-                                        <i class="fas fa-search-dollar fa-3x text-muted mb-3"></i>
-                                        <h5>No Transactions Found</h5>
-                                        <p class="text-muted">There are no transactions matching your criteria</p>
-                                    </div>
-                                </td>
-                            </tr>
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                                <div class="d-flex flex-column align-items-center">
+                                    <i class="fas fa-search-dollar fa-3x text-muted mb-3"></i>
+                                    <h5>No Transactions Found</h5>
+                                    <p class="text-muted">There are no transactions matching your criteria</p>
+                                </div>
+                            </td>
+                        </tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -214,52 +224,4 @@
         </div>
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const statusFilter = document.getElementById('statusFilter');
-        const startDate = document.getElementById('startDate');
-        const endDate = document.getElementById('endDate');
-        const minAmount = document.getElementById('minAmount');
-        const maxAmount = document.getElementById('maxAmount');
-        const searchFilter = document.getElementById('searchFilter');
-        const rows = document.querySelectorAll('#transactionsTable tbody tr');
-
-        function applyFilters() {
-            const statusVal = statusFilter.value.toLowerCase();
-            const startVal = startDate.value;
-            const endVal = endDate.value;
-            const minVal = parseFloat(minAmount.value) || 0;
-            const maxVal = parseFloat(maxAmount.value) || Infinity;
-            const searchVal = searchFilter.value.toLowerCase();
-
-            rows.forEach(row => {
-                const rowStatus = row.dataset.status.toLowerCase();
-                const rowAmount = parseFloat(row.dataset.amount);
-                const rowDate = row.dataset.date;
-                const rowId = row.dataset.id;
-
-                const statusMatch = !statusVal || rowStatus === statusVal;
-                const dateMatch = (!startVal || rowDate >= startVal) && (!endVal || rowDate <= endVal);
-                const amountMatch = rowAmount >= minVal && rowAmount <= maxVal;
-                const searchMatch = !searchVal || rowId.includes(searchVal);
-
-                const showRow = statusMatch && dateMatch && amountMatch && searchMatch;
-                row.style.display = showRow ? '' : 'none';
-            });
-        }
-
-        document.getElementById('applyFilters').addEventListener('click', applyFilters);
-
-        document.getElementById('resetFilters').addEventListener('click', () => {
-            statusFilter.value = '';
-            startDate.value = '';
-            endDate.value = '';
-            minAmount.value = '';
-            maxAmount.value = '';
-            searchFilter.value = '';
-            applyFilters();
-        });
-    });
-</script>
 @endsection

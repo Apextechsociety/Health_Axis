@@ -206,6 +206,12 @@
                                         <span class="nav-text">Test List</span>
                                     </a>
                                 </li>
+                                 <li class="nav-item">
+                                    <a href="{{ route('test-master.index') }}" class="nav-link">
+                                        <i class="nav-icon fas fa-list fa-sm"></i>
+                                        <span class="nav-text">Test Category</span>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         
