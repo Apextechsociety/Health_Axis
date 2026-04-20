@@ -242,7 +242,7 @@
                     
                     <div class="nav-item dropdown px-2">
                         <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown">
-                            Logins
+                            Login
                         </a>
                         <ul class="dropdown-menu border-0 shadow-lg rounded-4 mt-2">
                             <li><a class="dropdown-item py-2 fw-semibold" href="{{route('patient-login')}}"><i class="fas fa-user-injured me-2 text-primary"></i> Patient Portal</a></li>

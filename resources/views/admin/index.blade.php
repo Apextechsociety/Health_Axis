@@ -5,329 +5,142 @@
 @section('content')
 
 <style>
+    /* ===== DASHBOARD TITLE ===== */
     .dashboard-title {
-        color: var(--dark);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        position: relative;
-        display: inline-block;
+        font-weight: 600;
+        color: #1F2937;
+        letter-spacing: 0.3px;
     }
 
-    .dashboard-title:after {
-        content: '';
-        position: absolute;
-        width: 50px;
-        height: 4px;
-        background: var(--primary);
-        bottom: -10px;
-        left: 0;
-        border-radius: 2px;
-    }
-
+    /* ===== STAT CARDS (MAIN) ===== */
     .stat-card {
-        border-radius: var(--card-radius);
+        border-radius: 14px;
         border: none;
-        overflow: hidden;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        transition: var(--transition);
+        background: #ffffff;
+        padding: 18px;
         height: 100%;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
     }
 
     .stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
     }
 
-    .stat-card .card-body {
-        padding: 1.5rem;
+    /* Subtle top accent line */
+    .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 100%;
+        border-radius: 14px 14px 0 0;
     }
 
-    .stat-card-primary {
-        background: linear-gradient(135deg, #4361ee, #3f37c9);
+    /* Color Themes */
+    .stat-card-primary::before {
+        background: #2A7FFF;
     }
 
-    .stat-card-success {
-        background: linear-gradient(135deg, #2ecc71, #27ae60);
+    .stat-card-success::before {
+        background: #2EC4B6;
     }
 
-    .stat-card-warning {
-        background: linear-gradient(135deg, #f39c12, #e67e22);
+    .stat-card-warning::before {
+        background: #F59E0B;
     }
 
-    .stat-card-danger {
-        background: linear-gradient(135deg, #e74c3c, #c0392b);
+    .stat-card-danger::before {
+        background: #EF4444;
     }
 
-    .stat-card-info {
-        background: linear-gradient(135deg, #4cc9f0, #3498db);
+    .stat-card-info::before {
+        background: #3B82F6;
     }
 
-    .stat-card-secondary {
-        background: linear-gradient(135deg, #b46fce, #502f5c)
+    .stat-card-secondary::before {
+        background: #6B7280;
     }
 
-    .stat-card-light {
-        background: white;
-        border-top: 4px solid var(--primary);
-    }
-
-    .stat-card-light .stat-card-title {
-        color: var(--dark);
-    }
-
-    .stat-card-light .stat-card-value {
-        color: var(--primary);
-    }
-
+    /* Icon */
     .stat-card-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-        display: inline-block;
+        font-size: 28px;
+        color: #9CA3AF;
+        margin-bottom: 12px;
     }
 
+    /* Title */
     .stat-card-title {
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 0.9rem;
-        font-weight: 500;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        font-size: 13px;
+        color: #6B7280;
+        margin-bottom: 6px;
     }
 
+    /* Value */
     .stat-card-value {
-        color: white;
-        font-size: 2rem;
-        font-weight: 700;
-        margin-bottom: 0;
-        line-height: 1;
+        font-size: 26px;
+        font-weight: 600;
+        color: #111827;
     }
 
-    .stat-card-subtitle {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.85rem;
-        margin-top: 0.75rem;
+    /* ===== LIGHT CARDS (PERIOD) ===== */
+    .stat-card-light {
+        background: #F9FAFB;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        text-align: center;
     }
 
-    .period-selector {
-        background-color: white;
-        border-radius: var(--card-radius);
-        padding: 0.5rem;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        display: inline-flex;
-        margin-bottom: 1.5rem;
-    }
-
-    .period-selector .btn {
-        border-radius: var(--card-radius);
-        padding: 0.6rem 1.2rem;
-        font-weight: 500;
-        color: var(--dark);
-        border: none;
-        background: transparent;
-    }
-
-    .period-selector .btn.active {
-        background-color: var(--primary);
-        color: white;
-    }
-
+    /* ===== SECTION HEADING ===== */
     .section-heading {
         display: flex;
         align-items: center;
-        margin-bottom: 1.25rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid #eee;
+        gap: 10px;
+        margin-bottom: 20px;
     }
 
     .section-heading h4 {
-        margin-bottom: 0;
-        font-weight: 600;
-        color: var(--dark);
-    }
-
-    .section-heading .section-icon {
-        margin-right: 0.75rem;
-        font-size: 1.2rem;
-        color: var(--primary);
-    }
-
-    .recent-activity-card {
-        border-radius: var(--card-radius);
-        border: none;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        overflow: hidden;
-    }
-
-    .recent-activity-card .card-header {
-        background-color: white;
-        border-bottom: 1px solid #eee;
-        padding: 1.25rem 1.5rem;
-    }
-
-    .recent-activity-card .card-header h5 {
-        margin-bottom: 0;
-        font-weight: 600;
-    }
-
-    .recent-activity-card .card-body {
-        padding: 0;
-    }
-
-    .activity-item {
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid #eee;
-        transition: var(--transition);
-    }
-
-    .activity-item:last-child {
-        border-bottom: none;
-    }
-
-    .activity-item:hover {
-        background-color: rgba(67, 97, 238, 0.05);
-    }
-
-    .activity-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1rem;
-        margin-right: 1rem;
-    }
-
-    .activity-icon-test {
-        background-color: var(--primary);
-    }
-
-    .activity-icon-patient {
-        background-color: var(--success);
-    }
-
-    .activity-icon-transaction {
-        background-color: var(--warning);
-    }
-
-    .activity-content {
-        flex-grow: 1;
-    }
-
-    .activity-title {
-        font-weight: 600;
-        color: var(--dark);
-        margin-bottom: 0.25rem;
-    }
-
-    .activity-subtitle {
-        color: #6c757d;
-        font-size: 0.85rem;
-    }
-
-    .activity-time {
-        font-size: 0.8rem;
-        color: #adb5bd;
-        white-space: nowrap;
-    }
-
-    .quick-actions {
-        border-radius: var(--card-radius);
-        background-color: white;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
-    }
-
-    .action-button {
-        border: none;
-        background-color: white;
-        padding: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        transition: var(--transition);
-        border-right: 1px solid #eee;
-    }
-
-    .action-button:last-child {
-        border-right: none;
-    }
-
-    .action-button:hover {
-        background-color: rgba(67, 97, 238, 0.05);
-    }
-
-    .action-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background-color: rgba(67, 97, 238, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--primary);
-        font-size: 1.25rem;
-        margin-bottom: 0.75rem;
-        transition: var(--transition);
-    }
-
-    .action-button:hover .action-icon {
-        background-color: var(--primary);
-        color: white;
-    }
-
-    .action-title {
-        font-weight: 500;
-        font-size: 0.85rem;
-        color: var(--dark);
         margin: 0;
-    }
-
-    .chart-container {
-        border-radius: var(--card-radius);
-        background-color: white;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        padding: 1.5rem;
-        margin-bottom: 2rem;
-    }
-
-    .chart-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1.5rem;
-    }
-
-    .chart-title {
         font-weight: 600;
-        margin: 0;
+        color: #1F2937;
     }
 
-    .chart-wrapper {
-        height: 300px;
+    .section-icon {
+        color: #2A7FFF;
+        font-size: 18px;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .action-button {
-            border-right: none;
-            border-bottom: 1px solid #eee;
-        }
+    /* ===== PERIOD SELECTOR ===== */
+    .period-selector {
+        display: inline-flex;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 5px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
 
-        .activity-item {
-            flex-direction: column;
-        }
+    .period-selector .btn {
+        border: none;
+        background: transparent;
+        color: #6B7280;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
 
-        .activity-icon {
-            margin-bottom: 0.75rem;
-            margin-right: 0;
-        }
+    .period-selector .btn.active {
+        background: #2A7FFF;
+        color: #ffffff;
+    }
 
-        .activity-time {
-            margin-top: 0.5rem;
-        }
+    .period-selector .btn:hover {
+        background: #EEF5FF;
+        color: #2A7FFF;
     }
 </style>
 
@@ -335,7 +148,7 @@
     <!-- Dashboard Header -->
     <div class="row mb-4">
         <div class="col-12">
-            <h2 class="dashboard-title">Super Admin Portal</h2>
+            <h2 class="dashboard-title">Healthcare Analytics Dashboard</h2>
         </div>
     </div>
 
@@ -344,54 +157,66 @@
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-primary">
                 <div class="card-body">
-                    <i class="fas fa-users stat-card-icon"></i>
-                    <h6 class="stat-card-title">Total Patients</h6>
-                    <h3 class="stat-card-value">{{$totalPatients}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fas fa-users stat-card-icon"></i>
+                        <h6 class="stat-card-title">Total Patients</h6>
+                        <h3 class="stat-card-value">{{$totalPatients}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-success">
                 <div class="card-body">
-                    <i class="fas fa-flask stat-card-icon"></i>
-                    <h6 class="stat-card-title">Total Tests</h6>
-                    <h3 class="stat-card-value">{{$totalTests}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fas fa-flask stat-card-icon"></i>
+                        <h6 class="stat-card-title">Total Tests</h6>
+                        <h3 class="stat-card-value">{{$totalTests}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-warning">
                 <div class="card-body">
-                    <i class="fas fa-file-invoice-dollar stat-card-icon"></i>
-                    <h6 class="stat-card-title">Total Revenue</h6>
-                    <h3 class="stat-card-value">₹{{$totalPayments}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fas fa-file-invoice-dollar stat-card-icon"></i>
+                        <h6 class="stat-card-title">Total Revenue</h6>
+                        <h3 class="stat-card-value">₹{{$totalPayments}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-danger">
                 <div class="card-body">
-                    <i class="fas fa-heartbeat stat-card-icon"></i>
-                    <h6 class="stat-card-title">Active Franchise</h6>
-                    <h3 class="stat-card-value">{{$activeFranchises}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fas fa-heartbeat stat-card-icon"></i>
+                        <h6 class="stat-card-title">Active Franchise</h6>
+                        <h3 class="stat-card-value">{{$activeFranchises}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-info">
                 <div class="card-body">
-                    <i class="fas fa-exchange-alt stat-card-icon"></i>
-                    <h6 class="stat-card-title">Total Transactions</h6>
-                    <h3 class="stat-card-value">{{$totalTransaction}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fas fa-exchange-alt stat-card-icon"></i>
+                        <h6 class="stat-card-title">Total Transactions</h6>
+                        <h3 class="stat-card-value">{{$totalTransaction}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="stat-card stat-card-secondary">
                 <div class="card-body">
-                    <i class="fa-regular fa-calendar-check stat-card-icon"></i>
-                    <h6 class="stat-card-title">Total Appointment</h6>
-                    <h3 class="stat-card-value">{{$totalAppointments}}</h3>
+                    <div class="d-flex flex-column">
+                        <i class="fa-regular fa-calendar-check stat-card-icon"></i>
+                        <h6 class="stat-card-title">Total Appointment</h6>
+                        <h3 class="stat-card-value">{{$totalAppointments}}</h3>
+                    </div>
                 </div>
             </div>
         </div>
@@ -410,7 +235,7 @@
         <div class="col-12">
             <div class="section-heading">
                 <i class="fas fa-calendar-alt section-icon"></i>
-                <h4>Today's Summary</h4>
+                <h4>Today’s Clinical Summary</h4>
             </div>
         </div>
         <div class="col-md-3 mb-4">

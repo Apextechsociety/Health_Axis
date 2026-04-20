@@ -4,6 +4,18 @@
 
 @section('content')
 
+<style>
+    .card {
+        border-radius: 12px;
+        border: none;
+    }
+
+    .card-header {
+        border-bottom: 1px solid #f1f1f1;
+        font-weight: 600;
+    }
+</style>
+
 <div class="container-fluid p-4">
     <div class="row justify-content-center">
         <div class="col-lg-12">
@@ -20,10 +32,11 @@
                 </div>
                 <div class="card-body p-4">
                     @if ($errors->any())
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong><i class="fas fa-exclamation-triangle me-2"></i>Error!</strong> Please check the form and try again.
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong><i class="fas fa-exclamation-triangle me-2"></i>Error!</strong> Please check the form
+                        and try again.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
                     @endif
 
                     <form method="POST" action="{{ route('admin.testimonials.store') }}" class="row g-3">
@@ -35,9 +48,11 @@
                                 <span class="input-group-text bg-light border-end-0">
                                     <i class="fas fa-user text-secondary"></i>
                                 </span>
-                                <input type="text" name="name" id="name" class="form-control border-start-0 @error('name') is-invalid @enderror" placeholder="Enter client name" required>
+                                <input type="text" name="name" id="name"
+                                    class="form-control border-start-0 @error('name') is-invalid @enderror"
+                                    placeholder="Enter client name" required>
                                 @error('name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
@@ -48,9 +63,11 @@
                                 <span class="input-group-text bg-light border-end-0">
                                     <i class="fas fa-briefcase text-secondary"></i>
                                 </span>
-                                <input type="text" name="designation" id="designation" class="form-control border-start-0 @error('designation') is-invalid @enderror" placeholder="Enter designation" required>
+                                <input type="text" name="designation" id="designation"
+                                    class="form-control border-start-0 @error('designation') is-invalid @enderror"
+                                    placeholder="Enter designation" required>
                                 @error('designation')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
@@ -61,26 +78,30 @@
                                 <span class="input-group-text bg-light border-end-0">
                                     <i class="fas fa-comment-alt text-secondary"></i>
                                 </span>
-                                <textarea name="message" id="message" class="form-control border-start-0 @error('message') is-invalid @enderror" rows="4" placeholder="Enter client testimonial" required></textarea>
+                                <textarea name="message" id="message"
+                                    class="form-control border-start-0 @error('message') is-invalid @enderror" rows="4"
+                                    placeholder="Enter client testimonial" required></textarea>
                                 @error('message')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
 
                         <div class="col-md-6">
-                            <label for="rating" class="form-label fw-semibold"><i class="fas fa-star text-secondary"></i> Rating</label>
-                                <select name="rating" id="rating" class="form-select border border-3 @error('rating') is-invalid @enderror" required>
-                                    <option value="" disabled selected>Select rating</option>
-                                    <option value="1">1 - Poor</option>
-                                    <option value="2">2 - Fair</option>
-                                    <option value="3">3 - Good</option>
-                                    <option value="4">4 - Very Good</option>
-                                    <option value="5">5 - Excellent</option>
-                                </select>
-                                @error('rating')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <label for="rating" class="form-label fw-semibold"><i
+                                    class="fas fa-star text-secondary"></i> Rating</label>
+                            <select name="rating" id="rating"
+                                class="form-select border border-3 @error('rating') is-invalid @enderror" required>
+                                <option value="" disabled selected>Select rating</option>
+                                <option value="1">1 - Poor</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="3">3 - Good</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                            @error('rating')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="col-12 mt-4">

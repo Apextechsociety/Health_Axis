@@ -9,7 +9,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <!-- MDB icon -->
-  <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
+    <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
     <link rel="stylesheet" href="{{ asset('css/mdb.min.css') }}">
     <!--begin::Fonts-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
@@ -49,9 +49,143 @@
             --transition: all 0.3s ease;
         }
 
-        .bg-gradient-primary {
-            background: linear-gradient(135deg, #4361ee, #3f37c9);
-            color: #fff;
+        /* ===== GLOBAL HEALTHCARE THEME ===== */
+        body {
+            background-color: #F7F9FB;
+            font-family: 'Inter', sans-serif;
+            color: #1F2937;
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .app-sidebar {
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .brand-text {
+            color: #2A7FFF !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sidebar Links */
+        .nav-sidebar .nav-link {
+            border-radius: 8px;
+            margin: 4px 10px;
+            color: #4B5563;
+            transition: all 0.2s ease;
+        }
+
+        .nav-sidebar .nav-link:hover {
+            background: #EEF5FF;
+            color: #2A7FFF;
+        }
+
+        .nav-sidebar .nav-link.active {
+            background: #2A7FFF;
+            color: #ffffff;
+        }
+
+        /* Icons */
+        .nav-icon {
+            color: #6B7280;
+        }
+
+        /* Section Headers */
+        .nav-header {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #9CA3AF !important;
+        }
+
+        /* ===== CARDS / CONTENT ===== */
+        .content {
+            padding: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #2A7FFF;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1f6ae6;
+        }
+
+        /* Logout Button */
+        .btn-danger {
+            background: #EF4444;
+            border: none;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown-menu {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        .app-footer {
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        /* ===== TREEVIEW ARROW ANIMATION ===== */
+        .nav-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item.menu-open>.nav-link .nav-arrow {
+            transform: rotate(90deg);
+        }
+
+        /* ===== HEALTHCARE TOUCH ===== */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-active {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-critical {
+            background: #FEE2E2;
+            color: #991B1B;
         }
     </style>
 </head>
@@ -85,13 +219,13 @@
                     <!--begin::User Menu Dropdown-->
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <span class="d-none d-md-inline">SuperAdmin Panel</span>
+                            <span class="d-none d-md-inline fw-semibold">Healthcare Admin</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <!--begin::User Image-->
                             <li class="user-header text-bg-primary">
                                 <p>
-                                SuperAdmin Panel
+                                    SuperAdmin Panel
                                 </p>
                             </li>
                             <!--end::User Image-->
@@ -115,20 +249,22 @@
             <!--begin::Sidebar Brand-->
             <div class="sidebar-brand d-flex align-items-center justify-content-center py-3 border-bottom">
                 <!--begin::Brand Link-->
-                <a href="{{ route('admin.dashboard') }}" class="brand-link d-flex align-items-center text-decoration-none">
+                <a href="{{ route('admin.dashboard') }}"
+                    class="brand-link d-flex align-items-center text-decoration-none">
                     <!--begin::Brand Text-->
-                    <span class="brand-text fw-bold text-primary fs-4">Admin Panel</span>
+                    <span class="brand-text fw-semibold fs-5">HealthAxis Admin</span>
                     <!--end::Brand Text-->
                 </a>
                 <!--end::Brand Link-->
             </div>
             <!--end::Sidebar Brand-->
-            
+
             <!--begin::Sidebar Wrapper-->
-            <div class="sidebar-wrapper">    
+            <div class="sidebar-wrapper">
                 <nav class="mt-1">
                     <!--begin::Sidebar Menu-->
-                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+                    <ul class="nav nav-sidebar flex-column" data-lte-toggle="treeview" role="menu"
+                        data-accordion="false">
 
                         <!-- Dashboard -->
                         <li class="nav-item">
@@ -137,9 +273,9 @@
                                 <span class="nav-text">Dashboard</span>
                             </a>
                         </li>
-                        
+
                         <li class="nav-header pt-2 pb-1 px-3 text-uppercase text-muted fs-7">Management</li>
-                        
+
                         <!-- Franchise Management -->
                         <li class="nav-item">
                             <a href="#" class="nav-link d-flex justify-content-between align-items-center">
@@ -164,7 +300,7 @@
                                 </li>
                             </ul>
                         </li>
-                        
+
                         <!-- Patients Management -->
                         <li class="nav-item">
                             <a href="#" class="nav-link d-flex justify-content-between align-items-center">
@@ -189,7 +325,7 @@
                                 </li>
                             </ul>
                         </li>
-                        
+
                         <!-- Test Management -->
                         <li class="nav-item">
                             <a href="#" class="nav-link d-flex justify-content-between align-items-center">
@@ -206,7 +342,7 @@
                                         <span class="nav-text">Test List</span>
                                     </a>
                                 </li>
-                                 <li class="nav-item">
+                                <li class="nav-item">
                                     <a href="{{ route('test-master.index') }}" class="nav-link">
                                         <i class="nav-icon fas fa-list fa-sm"></i>
                                         <span class="nav-text">Test Category</span>
@@ -214,7 +350,7 @@
                                 </li>
                             </ul>
                         </li>
-                        
+
                         <!-- Appointment Management -->
                         <li class="nav-item">
                             <a href="#" class="nav-link d-flex justify-content-between align-items-center">
@@ -233,9 +369,9 @@
                                 </li>
                             </ul>
                         </li>
-                        
+
                         <li class="nav-header pt-2 pb-1 px-3 text-uppercase text-muted fs-7">Other</li>
-                        
+
                         <!-- Query Management -->
                         <li class="nav-item">
                             <a href="{{ route('admin.query') }}" class="nav-link">
@@ -243,7 +379,7 @@
                                 <span class="nav-text">Queries</span>
                             </a>
                         </li>
-                        
+
                         <!-- Transaction History -->
                         <li class="nav-item">
                             <a href="{{ route('admin.payment') }}" class="nav-link">
@@ -251,7 +387,7 @@
                                 <span class="nav-text">Transactions</span>
                             </a>
                         </li>
-                        
+
                         <!-- Testimonial Management -->
                         <li class="nav-item">
                             <a href="#" class="nav-link d-flex justify-content-between align-items-center">
@@ -279,7 +415,7 @@
                     </ul>
                     <!--end::Sidebar Menu-->
                 </nav>
-                
+
                 <div class="mt-auto p-3 border-top">
                     <a href="{{ route('admin-logout') }}" class="btn btn-danger btn-sm w-100">
                         <i class="fas fa-sign-out-alt me-1"></i> Logout
