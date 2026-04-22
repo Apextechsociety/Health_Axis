@@ -7,18 +7,19 @@
 <div class="container-fluid py-4">
     <div class="row mb-4">
         <div class="col-md-6">
-            <h4 class="fw-bold text-dark mb-0">Test Management</h4>
-            <p class="text-muted">Manage your diagnostic tests and pricing</p>
+            <h4 class="fw-bold text-dark mb-0">Diagnostic Test Management</h4>
+            <p class="text-muted mb-0">Manage and configure laboratory tests, pricing, and availability</p>
         </div>
         <div class="col-md-6 text-md-end">
             <a href="{{ route('franchise.add.test') }}" class="btn btn-primary">
-                <i class="fas fa-plus-circle me-2"></i>Add New Test
+                <i class="fas fa-plus-circle me-2"></i>Add Diagnostic Test
             </a>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm overflow-hidden">
-        <div class="card-header bg-white p-4 border-bottom">
+    <div class="card border-0 shadow-sm overflow-hidden rounded-3">
+        <div class="card-header bg-white p-4 border-bottom"
+            style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <div class="input-group">
@@ -26,16 +27,16 @@
                             <i class="fas fa-search text-muted"></i>
                         </span>
                         <input type="text" class="form-control border-start-0 ps-0" id="searchTests"
-                            placeholder="Search tests by name, ID or description...">
+                            placeholder="Search by Test Name, ID, or Clinical Description...">
                     </div>
                 </div>
                 <div class="col-md-4 mt-3 mt-md-0">
                     <select class="form-select" id="filterTests">
-                        <option value="">All Tests</option>
-                        <option value="low">Price: Low to High</option>
-                        <option value="high">Price: High to Low</option>
-                        <option value="az">Name: A to Z</option>
-                        <option value="za">Name: Z to A</option>
+                        <option value="">All Diagnostic Tests</option>
+                        <option value="low">Price (Low → High)</option>
+                        <option value="high">Price (High → Low)</option>
+                        <option value="az">Alphabetical (A → Z)</option>
+                        <option value="za">Alphabetical (Z → A)</option>
                     </select>
                 </div>
             </div>
@@ -45,12 +46,12 @@
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr class="bg-light">
-                        <th class="px-4 py-3 text-uppercase text-muted fs-7 fw-semibold">Test ID</th>
+                        <th class="px-4 py-3 text-uppercase text-muted fs-7 fw-semibold">Test Code</th>
                         <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Test Name</th>
                         <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Test Category</th>
-                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Test Description</th>
-                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Price</th>
-                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Home Collection Available</th>
+                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Clinical Notes</th>
+                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Test Fee</th>
+                        <th class="py-3 text-uppercase text-muted fs-7 fw-semibold">Home Collectione</th>
                         <th class="py-3 text-uppercase text-muted fs-7 fw-semibold text-center">Actions</th>
                     </tr>
                 </thead>
@@ -60,7 +61,7 @@
                         <td class="px-4 py-3 fw-semibold text-primary">{{$test->test_id}}</td>
                         <td class="py-3">
                             <div class="d-flex align-items-center">
-                                <div class="icon-box bg-light rounded p-2 me-3">
+                                <div class="icon-box bg-soft-primary rounded-circle p-2 me-3">
                                     <i class="fas fa-flask text-primary"></i>
                                 </div>
                                 <span class="fw-medium">{{$test->test_name}}</span>
@@ -75,9 +76,10 @@
                             style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                             {{$test->test_description}}
                         </td>
-                        <td class="py-3 fw-medium">₹{{number_format($test->price, 2)}}</td>
+                        <td class="py-3 fw-medium">₹{{number_format($test->price, 2)}} <span class="text-muted small">/
+                                test</span></td>
                         <td class="py-3 fw-medium">
-                            {{ $test->home_collection == 1 ? 'Available' : 'Not Available' }}
+                            {{ $test->home_collection == 1 ? 'Yes' : 'No' }}
                         </td>
 
                         <td class="py-3 text-center">
@@ -104,10 +106,11 @@
                         <td colspan="5" class="text-center py-5">
                             <div class="empty-state">
                                 <i class="fas fa-vial text-muted opacity-25 fa-3x mb-3"></i>
-                                <h6 class="text-muted">No tests found</h6>
-                                <p class="text-muted small">Add your first diagnostic test to get started</p>
+                                <h6 class="text-muted">No Diagnostic Tests Available</h6>
+                                <p class="text-muted small">Start by registering your first laboratory test to begin
+                                    operations</p>
                                 <a href="{{ route('franchise.add.test') }}" class="btn btn-sm btn-primary mt-2">
-                                    <i class="fas fa-plus me-2"></i>Add New Test
+                                    <i class="fas fa-plus me-2"></i>Add First Test
                                 </a>
                             </div>
                         </td>
@@ -120,8 +123,8 @@
         <div class="card-footer bg-white py-3 px-4 border-top">
             <div class="d-flex justify-content-between align-items-center">
                 <div class="text-muted small">
-                    Showing <span class="fw-medium">{{ $tests->count() }}</span> of <span class="fw-medium">{{
-                        $tests->count() }}</span> tests
+                    Displaying <span class="fw-medium">{{ $tests->count() }}</span> diagnostic tests <span
+                        class="fw-medium"></span>
                 </div>
 
                 <nav>
@@ -139,69 +142,13 @@
 </div>
 
 <style>
-    .fs-7 {
-        font-size: 0.85rem;
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1);
     }
 
-    .fw-semibold {
-        font-weight: 600;
-    }
-
-    .icon-box {
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .card {
-        border-radius: 10px;
-    }
-
-    .card-header {
-        background-color: transparent;
-    }
-
-    .table tbody tr:hover {
-        background-color: rgba(0, 0, 0, 0.02);
-    }
-
-    .btn-primary {
-        background-color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .btn-outline-primary {
-        color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .text-primary {
-        color: #4361ee !important;
-    }
-
-    .pagination .page-link {
-        color: #4361ee;
-    }
-
-    .pagination .page-item.active .page-link {
-        background-color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .empty-state {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-        border-color: #4361ee;
-        box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+    .table-hover tbody tr:hover {
+        background-color: #f8fbff;
+        transition: 0.2s ease;
     }
 </style>
 

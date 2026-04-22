@@ -9,7 +9,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <!-- MDB icon -->
-  <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
+    <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
     <link rel="stylesheet" href="{{ asset('css/mdb.min.css') }}">
     <!--begin::Fonts-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
@@ -54,7 +54,7 @@
     <div class="app-wrapper">
 
         <!--begin::Header-->
-        <nav class="app-header navbar navbar-expand text-light" style="background-color: #3f51b5">
+        <nav class="app-header navbar navbar-expand text-light" style="background: linear-gradient(90deg, #2c7be5, #1a5fd0);">
             <!--begin::Container-->
             <div class="container-fluid">
                 <!--begin::Start Navbar Links-->
@@ -80,12 +80,12 @@
                     <!--begin::User Menu Dropdown-->
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <span class="d-none d-md-inline text-light">Patients Admin</span>
+                            <span class="d-none d-md-inline text-light fw-medium">Patient Portal</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <!--begin::Menu Body-->
                             <li class="user-body">
-                                <a href="{{ route('patient.profile') }}" class="badge-danger">Profile</a>
+                                <a href="{{ route('patient.profile') }}" class="badge-danger">My Profile</a>
                             </li>
                             <li class="user-body">
                                 <a href="{{ route('patient-logout') }}" class="badge-danger">Logout</a>
@@ -102,105 +102,114 @@
         <!--end::Header-->
 
         <!--begin::Sidebar-->
-            <aside class="app-sidebar shadow bg-light" data-bs-theme="light">
-                <!--begin::Sidebar Brand-->
-                <div class="sidebar-brand d-flex align-items-center justify-content-center py-3 border-bottom">
-                    <a href="" class="brand-link text-decoration-none">
-                        <i class="bi bi-clipboard2-pulse fs-4 me-2 text-primary"></i>
-                        <span class="brand-text fw-medium fs-5">Patient HealthTrack</span>
-                    </a>
-                </div>
-                <!--end::Sidebar Brand-->
+        <aside class="app-sidebar shadow bg-light" data-bs-theme="light">
+            <!--begin::Sidebar Brand-->
+            <div class="sidebar-brand d-flex align-items-center justify-content-center py-3 border-bottom">
+                <a href="" class="brand-link text-decoration-none">
+                    <i class="bi bi-clipboard2-pulse fs-4 me-2 text-primary"></i>
+                    <span class="brand-text fw-medium fs-5">Patient Portal</span>
+                </a>
+            </div>
+            <!--end::Sidebar Brand-->
 
-                <!--begin::Sidebar Wrapper-->
-                <div class="sidebar-wrapper px-2 py-3">
-                    <div class="user-panel d-flex align-items-center mb-3 pb-3 border-bottom">
-                        <div class="info ms-3">
-                            <span class="d-block text-dark">{{ Auth::guard('patients')->user()->name }}</span>
-                            <small class="text-muted">ID:{{ Auth::guard('patients')->user()->id }}</small>
-                        </div>
+            <!--begin::Sidebar Wrapper-->
+            <div class="sidebar-wrapper px-2 py-3">
+                <div class="user-panel d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <div class="info ms-3">
+                        <span class="d-block text-dark">{{ Auth::guard('patients')->user()->name }}</span>
+                        <small class="text-muted">Patient ID: {{ Auth::guard('patients')->user()->id }}</small>
                     </div>
-
-                    <nav>
-                        <!--begin::Sidebar Menu-->
-                        <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
-                            <!-- Dashboard -->
-                            <li class="nav-item mb-2">
-                                <a href="{{route('patient.dashboard')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.dashboard') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-speedometer2 me-2"></i>
-                                    <p>Dashboard</p>
-                                </a>
-                            </li>
-
-                            <!-- Search Pathology -->
-                            <li class="nav-item mb-2">
-                                <a href="{{route('patient.Pathlab')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.Pathlab') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-search me-2"></i>
-                                    <p>Find PathLab Services</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item mb-2">
-                                <a href="{{route('test.comparion')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.Pathlab') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-search me-2"></i>
-                                    <p>Check Test</p>
-                                </a>
-                            </li>
-
-                            <!-- Tests Management -->
-                            <li class="nav-item mb-2">
-                                <a href="#" class="nav-link d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <i class="nav-icon bi bi-clipboard2-check"></i>
-                                        <span>My Tests</span>
-                                    </div>
-                                    <i class="nav-arrow bi bi-chevron-down fs-6"></i>
-                                </a>
-                                <ul class="nav nav-treeview ps-4 mt-1">
-                                    <li class="nav-item mb-1">
-                                        <a href="{{route('patient.upcoming.test')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.upcoming.test') ? 'active' : '' }}">
-                                            <i class="nav-icon bi bi-calendar-event me-2"></i>
-                                            <p>Upcoming Tests</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="{{route('patient.history.test')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.history.test') ? 'active' : '' }}">
-                                            <i class="nav-icon bi bi-clock-history me-2"></i>
-                                            <p>Tests History</p>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <!-- Transaction History -->
-                            <li class="nav-item mb-2">
-                                <a href="{{route('patient.payment')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.payment') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-credit-card me-2"></i>
-                                    <p>Payment History</p>
-                                </a>
-                            </li>
-                            
-                            <!-- Reports -->
-                            <li class="nav-item mb-2">
-                                <a href="{{route('patient.history.test')}}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.history.test') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-file-earmark-text me-2"></i>
-                                    <p>My Reports</p>
-                                </a>
-                            </li>
-                            
-                            <!-- Settings -->
-                            <li class="nav-item">
-                                <a href="{{ route('patient.profile') }}" class="nav-link d-flex align-items-center {{ request()->routeIs('patient.profile') ? 'active' : '' }}">
-                                    <i class="nav-icon bi bi-gear me-2"></i>
-                                    <p>Account Settings</p>
-                                </a>
-                            </li>
-                        </ul>
-                        <!--end::Sidebar Menu-->
-                    </nav>
                 </div>
-                <!--end::Sidebar Wrapper-->
-            </aside>
+
+                <nav>
+                    <!--begin::Sidebar Menu-->
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu"
+                        data-accordion="false">
+                        <!-- Dashboard -->
+                        <li class="nav-item mb-2">
+                            <a href="{{route('patient.dashboard')}}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.dashboard') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-speedometer2 me-2"></i>
+                                <p>Overview</p>
+                            </a>
+                        </li>
+
+                        <!-- Search Pathology -->
+                        <li class="nav-item mb-2">
+                            <a href="{{route('patient.Pathlab')}}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.Pathlab') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-search me-2"></i>
+                                <p>Find Diagnostic Labs</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item mb-2">
+                            <a href="{{route('test.comparion')}}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.Pathlab') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-search me-2"></i>
+                                <p>Test Comparison</p>
+                            </a>
+                        </li>
+
+                        <!-- Tests Management -->
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link d-flex align-items-center justify-content-between">
+                                <div>
+                                    <i class="nav-icon bi bi-clipboard2-check"></i>
+                                    <span>My Appointments</span>
+                                </div>
+                                <i class="nav-arrow bi bi-chevron-down fs-6"></i>
+                            </a>
+                            <ul class="nav nav-treeview ps-4 mt-1">
+                                <li class="nav-item mb-1">
+                                    <a href="{{route('patient.upcoming.test')}}"
+                                        class="nav-link d-flex align-items-center {{ request()->routeIs('patient.upcoming.test') ? 'active' : '' }}">
+                                        <i class="nav-icon bi bi-calendar-event me-2"></i>
+                                        <p>Upcoming Appointments</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{route('patient.history.test')}}"
+                                        class="nav-link d-flex align-items-center {{ request()->routeIs('patient.history.test') ? 'active' : '' }}">
+                                        <i class="nav-icon bi bi-clock-history me-2"></i>
+                                        <p>Test History</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Transaction History -->
+                        <li class="nav-item mb-2">
+                            <a href="{{route('patient.payment')}}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.payment') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-credit-card me-2"></i>
+                                <p>Billing History</p>
+                            </a>
+                        </li>
+
+                        <!-- Reports -->
+                        <li class="nav-item mb-2">
+                            <a href="{{route('patient.history.test')}}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.history.test') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-file-earmark-text me-2"></i>
+                                <p>Medical Reports</p>
+                            </a>
+                        </li>
+
+                        <!-- Settings -->
+                        <li class="nav-item">
+                            <a href="{{ route('patient.profile') }}"
+                                class="nav-link d-flex align-items-center {{ request()->routeIs('patient.profile') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-gear me-2"></i>
+                                <p>Profile Settings</p>
+                            </a>
+                        </li>
+                    </ul>
+                    <!--end::Sidebar Menu-->
+                </nav>
+            </div>
+            <!--end::Sidebar Wrapper-->
+        </aside>
         <!--end::Sidebar-->
 
         <main class="app-main">

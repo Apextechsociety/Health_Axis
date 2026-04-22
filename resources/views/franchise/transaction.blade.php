@@ -8,12 +8,13 @@
     <!-- Header with stats cards -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="fw-bold mb-1"> Payment Details</h4>
-            <p class="text-muted">View and manage patient payment status</p>
+            <h4 class="fw-bold mb-1 text-dark">Billing & Payment Overview</h4>
+            <p class="text-muted mb-0">Monitor patient transactions, payment status, and billing records</p>
         </div>
         <div class="d-flex gap-2">
             <div class="input-group">
-                <input type="text" class="form-control" placeholder="Search appointments..." id="appointmentSearch">
+                <input type="text" class="form-control"
+                    placeholder="Search by Appointment ID, Patient Name, or Transaction ID..." id="appointmentSearch">
                 <button class="btn btn-outline-secondary" type="button">
                     <i class="fas fa-search"></i>
                 </button>
@@ -30,7 +31,7 @@
                         <i class="fas fa-calendar-check text-primary fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-0">Total Appointments</h6>
+                        <h6 class="mb-0">Total Bookings</h6>
                         <h4 class="mb-0">{{ count($appointments) }}</h4>
                     </div>
                 </div>
@@ -43,7 +44,7 @@
                         <i class="fas fa-check-circle text-success fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-0">Paid</h6>
+                        <h6 class="mb-0">Successful Payments</h6>
                         <h4 class="mb-0">{{ $appointments->where('payment.payment_status', 'successful')->count() }}
                         </h4>
                     </div>
@@ -57,7 +58,7 @@
                         <i class="fas fa-clock text-warning fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-0">Pending</h6>
+                        <h6 class="mb-0">Pending Payments</h6>
                         <h4 class="mb-0">{{ $appointments->where('payment.payment_status', 'pending')->count() }}</h4>
                     </div>
                 </div>
@@ -70,7 +71,7 @@
                         <i class="fas fa-times-circle text-danger fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-0">Failed</h6>
+                        <h6 class="mb-0">Failed Transaction</h6>
                         <h4 class="mb-0">{{ $appointments->where('payment.payment_status', 'failed')->count() }}</h4>
                     </div>
                 </div>
@@ -87,52 +88,58 @@
                         <tr>
                             <th class="border-0 rounded-start ps-4">
                                 <div class="d-flex align-items-center">
-                                    <span>Appointment ID</span>
+                                    <span>Appointment Code</span>
                                     <i class="fas fa-sort ms-2 text-muted fs-6"></i>
                                 </div>
                             </th>
                             <th class="border-0">
                                 <div class="d-flex align-items-center">
-                                    <span>Patient Name</span>
+                                    <span>Patient</span>
                                     <i class="fas fa-sort ms-2 text-muted fs-6"></i>
                                 </div>
                             </th>
-                            <th class="border-0">Test Name</th>
+                            <th class="border-0">Diagnostic Test</th>
                             <th class="border-0">
                                 <div class="d-flex align-items-center">
-                                    <span>Appointment Date</span>
+                                    <span>Scheduled Date</span>
                                     <i class="fas fa-sort ms-2 text-muted fs-6"></i>
                                 </div>
                             </th>
-                            <th class="border-0">Payment ID</th>
-                            <th class="border-0">Amount</th>
-                            <th class="border-0">Status</th>
-                            <th class="border-0 rounded-end">Payment Date</th>
+                            <th class="border-0">Transaction ID</th>
+                            <th class="border-0">Amount (₹) </th>
+                            <th class="border-0">Payment Status</th>
+                            <th class="border-0 rounded-end">Transaction Date</th>
                         </tr>
                     </thead>
                     <tbody id="appointmentTableBody">
                         @forelse ($appointments as $appointment)
                         <tr class="appointment-row">
-                            <td class="ps-4 fw-medium">{{ $appointment->appointment_id }}</td>
+                            <td class="ps-4 fw-semibold text-primary">{{ $appointment->appointment_id }}</td>
                             <td>
                                 <div class="d-flex align-items-center">
-                                    <span>{{ $appointment->patient->name ?? 'N/A' }}</span>
+                                    <span class="fw-medium text-dark">{{ $appointment->patient->name ?? 'N/A' }}</span>
                                 </div>
                             </td>
                             <td>{{ $appointment->test->test_name ?? 'N/A' }}</td>
                             <td>
                                 <div class="d-flex align-items-center">
                                     <i class="far fa-calendar-alt me-2 text-muted"></i>
-                                    {{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y, h:i A') }}
+                                    <div class="fw-medium">
+                                        {{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y') }}
+                                    </div>
+                                    <small class="text-muted">
+                                        {{ \Carbon\Carbon::parse($appointment->appointment_date)->format('h:i A') }}
+                                    </small>
                                 </div>
                             </td>
                             <td>{{ $appointment->payment->Transaction_id ?? 'N/A' }}</td>
-                            <td class="fw-medium">₹{{ $appointment->payment->amount ?? '0.00' }}</td>
+                            <td class="fw-medium">₹{{ $appointment->payment->amount ?? '0.00' }} <span
+                                    class="text-muted small">INR</span></td>
                             <td>
                                 <span
                                     class="badge rounded-pill 
-                                    {{ $appointment->payment->payment_status === 'successful' ? 'bg-success' : 
-                                       ($appointment->payment->payment_status === 'pending' ? 'bg-warning' : 'bg-danger') }}">
+                                    {{ $appointment->payment->payment_status === 'successful' ? 'bg-success-subtle text-success' : 
+                                       ($appointment->payment->payment_status === 'pending' ? 'bg-warning-subtle text-warning' : 'bg-danger-subtle text-danger') }}">
                                     {{ ucfirst($appointment->payment->payment_status ?? 'N/A') }}
                                 </span>
                             </td>
@@ -146,8 +153,8 @@
                             <td colspan="8" class="text-center py-5">
                                 <div class="d-flex flex-column align-items-center">
                                     <i class="fas fa-folder-open text-muted mb-3 fs-2"></i>
-                                    <p class="text-muted mb-0">No appointment records found.</p>
-                                    <a href="#" class="btn btn-sm btn-outline-primary mt-3">Add New Appointment</a>
+                                    <p class="text-muted mb-0">No Payment Records Available</p>
+                                    <p class="text-muted small mb-0">No billing transactions found for the selected criteria</p>
                                 </div>
                             </td>
                         </tr>
@@ -186,66 +193,16 @@
 </div>
 
 <style>
-    .avatar-circle {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
+    .bg-success-subtle {
+        background-color: #e6f4ea;
     }
 
-    .table thead tr th {
-        font-weight: 600;
-        padding-top: 12px;
-        padding-bottom: 12px;
-        color: #344767;
+    .bg-warning-subtle {
+        background-color: #fff8e1;
     }
 
-    .table tbody tr td {
-        padding-top: 16px;
-        padding-bottom: 16px;
-        color: #344767;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    }
-
-    .badge {
-        padding: 6px 12px;
-        font-weight: 500;
-    }
-
-    .pagination .page-link {
-        border-radius: 0.25rem;
-        margin: 0 2px;
-        color: #344767;
-    }
-
-    .pagination .page-item.active .page-link {
-        background-color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .card {
-        border-radius: 10px;
-    }
-
-    .btn-primary {
-        background-color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .btn-outline-primary {
-        color: #4361ee;
-        border-color: #4361ee;
-    }
-
-    .text-primary {
-        color: #4361ee !important;
-    }
-
-    .bg-primary {
-        background-color: #4361ee !important;
+    .bg-danger-subtle {
+        background-color: #fdecea;
     }
 </style>
 

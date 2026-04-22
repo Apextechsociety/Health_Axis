@@ -9,7 +9,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <!-- MDB icon -->
-      <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
+    <link rel="icon" href="{{ asset('img/Health.ico') }}" type="image/x-icon" />
     <link rel="stylesheet" href="{{ asset('css/mdb.min.css') }}">
     <!--begin::Fonts-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
@@ -17,7 +17,9 @@
     <!--end::Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css"
         integrity="sha256-tZHrRjVqNSRyWg2wbppGnT833E/Ys0DHWGwT04GiqQg=" crossorigin="anonymous" />
@@ -55,6 +57,40 @@
             background: linear-gradient(135deg, #4361ee, #3f37c9);
             color: #fff;
         }
+
+        .nav-link.active {
+            background: #eef2ff;
+            color: #4f46e5 !important;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .nav-link {
+            border-radius: 8px;
+            margin: 4px 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+        }
+
+        .nav-icon-wrapper {
+            width: 32px;
+            height: 32px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-sidebar.collapsed {
+            width: 80px;
+        }
+
+        .app-sidebar.collapsed .nav-link p {
+            display: none;
+        }
     </style>
 </head>
 
@@ -66,18 +102,23 @@
         <!--begin::Header-->
         <nav class="app-header navbar navbar-expand bg-gradient-primary">
             <!--begin::Container-->
-            <div class="container-fluid">
+            <div class="container-fluid d-flex align-items-center justify-content-between">
                 <!--begin::Start Navbar Links-->
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link text-light" data-lte-toggle="sidebar" href="#" role="button">
-                            <i class="bi bi-list"></i>
-                        </a>
-                    </li>
-                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a class="nav-link text-light" data-lte-toggle="sidebar">
+                        <i class="bi bi-list fs-4"></i>
+                    </a>
+
+                    <!-- Search -->
+                    <div class="d-none d-md-block">
+                        <input type="text" class="form-control form-control-sm" placeholder="Search patients, tests..."
+                            style="width:250px;">
+                    </div>
+                </div>
+
                 <!--end::Start Navbar Links-->
                 <!--begin::End Navbar Links-->
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav d-flex flex-row align-items-center gap-3">
                     <!--begin::Fullscreen Toggle-->
                     <li class="nav-item">
                         <a class="nav-link" href="#" data-lte-toggle="fullscreen">
@@ -88,19 +129,22 @@
                     </li>
                     <!--end::Fullscreen Toggle-->
                     <!--begin::User Menu Dropdown-->
-                    <li class="nav-item dropdown user-menu">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <span class="d-none d-md-inline text-light">Pathlab Admin</span>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                            <img src="{{ asset('storage/' . Auth::guard('franchise')->user()->franchise_image) }}"
+                                class="rounded-circle" width="32" height="32">
+                            <span class="text-light d-none d-md-inline">
+                                {{ Auth::guard('franchise')->user()->lab_name }}
+                            </span>
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                            <!--begin::Menu Body-->
-                            <li class="user-body">
-                                <a href="{{ route('franchise.profile') }}">Profile</a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('franchise.profile') }}">Profile</a></li>
+                            <li>
+                                <hr>
                             </li>
-                            <li class="user-body">
-                                <a href="{{ route('franchise-logout') }}">Logout</a>
+                            <li><a class="dropdown-item text-danger" href="{{ route('franchise-logout') }}">Logout</a>
                             </li>
-                            <!--end::Menu Body-->
                         </ul>
                     </li>
                     <!--end::User Menu Dropdown-->
@@ -116,7 +160,9 @@
             <!--begin::Sidebar Brand-->
             <div class="sidebar-brand d-flex align-items-center justify-content-center py-3 border-bottom">
                 <a href="{{ route('franchise.dashboard') }}" class="d-flex align-items-center text-decoration-none">
-                    <span class="brand-text fw-bold text-primary fs-4">PathLab Management</span>
+                    <div class="px-3 mt-3">
+                        <small class="text-muted fw-semibold">MANAGEMENT</small>
+                    </div>
                 </a>
                 <button class="btn btn-sm btn-icon sidebar-toggle d-lg-none ms-2" type="button">
                     <i class="fas fa-times"></i>
@@ -148,10 +194,12 @@
 
                 <nav>
                     <!--begin::Sidebar Menu-->
-                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu"
+                        data-accordion="false">
                         <!-- Dashboard -->
                         <li class="nav-item">
-                            <a href="{{ route('franchise.dashboard') }}" class="nav-link {{ request()->routeIs('franchise.dashboard') ? 'active' : '' }}">
+                            <a href="{{ route('franchise.dashboard') }}"
+                                class="nav-link {{ request()->routeIs('franchise.dashboard') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-tachometer-alt"></i>
                                 </div>
@@ -160,8 +208,10 @@
                         </li>
 
                         <!-- Test Management -->
-                        <li class="nav-item {{ request()->routeIs('franchise.test*') || request()->routeIs('franchise.add.test*') ? 'menu-open' : '' }}">
-                            <a href="#" class="nav-link {{ request()->routeIs('franchise.test*') || request()->routeIs('franchise.add.test*') ? 'active' : '' }}">
+                        <li
+                            class="nav-item {{ request()->routeIs('franchise.test*') || request()->routeIs('franchise.add.test*') ? 'menu-open' : '' }}">
+                            <a href="#"
+                                class="nav-link {{ request()->routeIs('franchise.test*') || request()->routeIs('franchise.add.test*') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-vial"></i>
                                 </div>
@@ -172,13 +222,15 @@
                             </a>
                             <ul class="nav nav-treeview ps-3">
                                 <li class="nav-item">
-                                    <a href="{{ route('franchise.test') }}" class="nav-link {{ request()->routeIs('franchise.test') ? 'active' : '' }}">
+                                    <a href="{{ route('franchise.test') }}"
+                                        class="nav-link {{ request()->routeIs('franchise.test') ? 'active' : '' }}">
                                         <i class="nav-icon fas fa-list-ul"></i>
                                         <p>Tests List</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="{{ route('franchise.add.test') }}" class="nav-link {{ request()->routeIs('franchise.add.test') ? 'active' : '' }}">
+                                    <a href="{{ route('franchise.add.test') }}"
+                                        class="nav-link {{ request()->routeIs('franchise.add.test') ? 'active' : '' }}">
                                         <i class="fas fa-plus-circle"></i>
                                         <p>Add New Test</p>
                                     </a>
@@ -188,7 +240,8 @@
 
                         <!-- Appointments -->
                         <li class="nav-item">
-                            <a href="{{ route('franchise.appoint') }}" class="nav-link {{ request()->routeIs('franchise.appoint*') ? 'active' : '' }}">
+                            <a href="{{ route('franchise.appoint') }}"
+                                class="nav-link {{ request()->routeIs('franchise.appoint*') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-calendar-check"></i>
                                 </div>
@@ -198,7 +251,8 @@
 
                         <!-- Reports -->
                         <li class="nav-item">
-                            <a href="{{ route('franchise.report') }}" class="nav-link {{ request()->routeIs('franchise.report*') ? 'active' : '' }}">
+                            <a href="{{ route('franchise.report') }}"
+                                class="nav-link {{ request()->routeIs('franchise.report*') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-file-medical-alt"></i>
                                 </div>
@@ -208,7 +262,8 @@
 
                         <!-- Transactions -->
                         <li class="nav-item">
-                            <a href="{{ route('franchise.transaction') }}" class="nav-link {{ request()->routeIs('franchise.transaction*') ? 'active' : '' }}">
+                            <a href="{{ route('franchise.transaction') }}"
+                                class="nav-link {{ request()->routeIs('franchise.transaction*') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-money-bill-wave"></i>
                                 </div>
@@ -228,7 +283,8 @@
                     <ul class="nav sidebar-menu flex-column">
                         <!-- Profile -->
                         <li class="nav-item">
-                            <a href="{{ route('franchise.profile') }}" class="nav-link {{ request()->routeIs('franchise.profile*') ? 'active' : '' }}">
+                            <a href="{{ route('franchise.profile') }}"
+                                class="nav-link {{ request()->routeIs('franchise.profile*') ? 'active' : '' }}">
                                 <div class="nav-icon-wrapper">
                                     <i class="nav-icon fas fa-user-cog"></i>
                                 </div>
@@ -286,7 +342,7 @@
         <footer class="app-footer">
             <!--begin::Copyright-->
             <strong>
-                Copyright &copy; 2026-20236&nbsp;
+                Copyright &copy; {{ date('Y') }} &nbsp;
                 <a href="#" class="text-decoration-none">Apex Tech</a>.
             </strong>
             All rights reserved.
@@ -297,7 +353,7 @@
     </div>
 
     <script src="{{ asset('js/mdb.umd.min.js') }}"></script>
-   
+
 
     <!--begin::Script-->
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
