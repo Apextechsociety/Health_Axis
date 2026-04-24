@@ -3,6 +3,68 @@
 @section('title', 'Patient Dashboard - Transaction History')
 
 @section('content')
+
+<style>
+    body {
+        background: #f5f7fb;
+    }
+
+    .card {
+        border-radius: 14px;
+    }
+
+    .table th {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: #6c757d;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        font-size: 0.9rem;
+        vertical-align: middle;
+    }
+
+    .transaction-row {
+        transition: 0.2s;
+    }
+
+    .transaction-row:hover {
+        background-color: #f8f9ff;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .btn-outline-primary {
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-size: 0.85rem;
+    }
+
+    .modal-content {
+        border-radius: 14px;
+    }
+
+    .modal-header {
+        border-bottom: none;
+    }
+
+    .modal-footer {
+        border-top: none;
+    }
+
+    .form-control {
+        border-radius: 25px;
+    }
+
+    .input-group .btn {
+        border-radius: 25px;
+    }
+</style>
+
 <div class="container py-5">
     <div class="row mb-4">
         <div class="col-md-8">
@@ -10,23 +72,23 @@
             <p class="text-muted">View and track all your payment records</p>
         </div>
         <div class="col-md-4 d-flex justify-content-md-end align-items-center">
-            <div class="input-group">
+            <div class="input-group shadow-sm">
                 <input type="text" class="form-control" placeholder="Search transactions..." id="txnSearchInput">
-                <button class="btn btn-outline-secondary" type="button">
+                <button class="btn btn-primary" type="button">
                     <i class="fas fa-search"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+    <div class="card border-0 shadow-sm overflow-hidden">
         <div class="card-header bg-white py-3 border-bottom">
             <div class="row align-items-center">
                 <div class="col">
-                    <span class="fw-bold text-dark">Your Payment Records</span>
+                    <span class="fw-semibold text-dark">Your Payment Records</span>
                 </div>
                 <div class="col-auto">
-                    <select class="form-select form-select-sm" id="statusFilter">
+                    <select class="form-select form-select-sm rounded-pill" id="statusFilter">
                         <option value="all">All Statuses</option>
                         <option value="successful">Successful</option>
                         <option value="pending">Pending</option>
@@ -39,7 +101,7 @@
         <div class="card-body p-0">
             @if($transactions->count())
             <div class="table-responsive">
-                <table class="table table-hover mb-0" id="transactionsTable">
+                <table class="table table-hover mb-0 align-middle" id="transactionsTable">
                     <thead class="table-light">
                         <tr>
                             <th class="px-4 py-3">Transaction ID</th>
@@ -53,10 +115,10 @@
                         @foreach($transactions as $txn)
                         <tr class="transaction-row" data-status="{{ $txn->payment_status }}">
                             <td class="px-4 py-3">
-                                <span class="fw-medium">{{ $txn->Transaction_id }}</span>
+                                <span class="fw-semibold">{{ $txn->Transaction_id }}</span>
                             </td>
                             <td class="px-4 py-3">
-                                <span class="fw-medium">₹{{ number_format($txn->amount, 2) }}</span>
+                                <span class="fw-semibold text-dark">₹{{ number_format($txn->amount, 2) }}</span>
                             </td>
                             <td class="px-4 py-3">
                                 @if($txn->payment_status === 'successful')
@@ -74,14 +136,18 @@
                                 @endif
                             </td>
                             <td class="px-4 py-3">
-                                <div class="d-flex flex-column">
-                                    <span class="text-dark">{{ \Carbon\Carbon::parse($txn->payment_date)->format('d M Y') }}</span>
-                                    <small class="text-muted">{{ \Carbon\Carbon::parse($txn->payment_date)->format('h:i A') }}</small>
+                                <div>
+                                    <div class="fw-medium text-dark">
+                                        {{ \Carbon\Carbon::parse($txn->payment_date)->format('d M Y') }}
+                                    </div>
+                                    <small class="text-muted">
+                                        {{ \Carbon\Carbon::parse($txn->payment_date)->format('h:i A') }}
+                                    </small>
                                 </div>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <button class="btn btn-sm btn-outline-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#txnDetails{{ $txn->payment_id }}">
-                                    View Details
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#txnDetails{{ $txn->payment_id }}">
+                                    View
                                 </button>
                             </td>
                         </tr>
@@ -94,7 +160,7 @@
                 <i class="fas fa-receipt text-muted opacity-25" style="font-size: 3rem;"></i>
                 <h5 class="mt-3 mb-2">No Transactions Found</h5>
                 <p class="text-muted mb-4">You haven't made any payments yet.</p>
-                <a href="{{ route('patient.tests') }}" class="btn btn-primary px-4 py-2">
+                <a href="{{ route('patient.tests') }}" class="btn btn-primary px-4 py-2 rounded-pill">
                     Book Your First Test
                 </a>
             </div>
@@ -113,57 +179,58 @@
 @foreach($transactions as $txn)
 <div class="modal fade" id="txnDetails{{ $txn->payment_id }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow">
+        <div class="modal-content shadow">
             <div class="modal-header bg-light">
-                <h5 class="modal-title">Transaction Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title fw-semibold">Transaction Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
+
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
-                        <h6 class="text-uppercase mb-1 text-muted small">Payment ID</h6>
-                        <p class="mb-0 fw-medium">{{ $txn->payment_id }}</p>
+                        <small class="text-muted">Payment ID</small>
+                        <div class="fw-semibold">{{ $txn->payment_id }}</div>
                     </div>
                     <div>
                         @if($txn->payment_status === 'successful')
-                            <span class="badge bg-success-subtle text-success px-3 py-2">
-                                <i class="fas fa-check-circle me-1"></i> Successful
+                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                                Successful
                             </span>
                         @elseif($txn->payment_status === 'pending')
-                            <span class="badge bg-warning-subtle text-warning px-3 py-2">
-                                <i class="fas fa-clock me-1"></i> Pending
+                            <span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill">
+                                Pending
                             </span>
                         @else
-                            <span class="badge bg-danger-subtle text-danger px-3 py-2">
-                                <i class="fas fa-times-circle me-1"></i> Failed
+                            <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill">
+                                Failed
                             </span>
                         @endif
                     </div>
                 </div>
-                
+
                 <div class="row g-3">
                     <div class="col-6">
-                        <h6 class="text-uppercase mb-1 text-muted small">Amount</h6>
-                        <p class="mb-0 fw-medium">₹{{ number_format($txn->amount, 2) }}</p>
+                        <small class="text-muted">Amount</small>
+                        <div class="fw-semibold">₹{{ number_format($txn->amount, 2) }}</div>
                     </div>
                     <div class="col-6">
-                        <h6 class="text-uppercase mb-1 text-muted small">Date & Time</h6>
-                        <p class="mb-0">{{ \Carbon\Carbon::parse($txn->payment_date)->format('d M Y, h:i A') }}</p>
+                        <small class="text-muted">Date & Time</small>
+                        <div>{{ \Carbon\Carbon::parse($txn->payment_date)->format('d M Y, h:i A') }}</div>
                     </div>
-                    
+
                     <div class="col-12">
-                        <hr class="my-2">
+                        <hr>
                     </div>
-                    
-                    <!-- Assuming additional fields - add or remove as needed -->
+
                     <div class="col-6">
-                        <h6 class="text-uppercase mb-1 text-muted small">Payment Method</h6>
-                        <p class="mb-0">{{ $txn->payment_method ?? 'Online' }}</p>
+                        <small class="text-muted">Payment Method</small>
+                        <div>{{ $txn->payment_method ?? 'Online' }}</div>
                     </div>
                 </div>
+
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

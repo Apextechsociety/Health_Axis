@@ -343,7 +343,7 @@ class patientcontoller extends Controller
         $testResults = TestResult::where('report_id', $report->id)->get();
 
         // Fetch the template using the franchise_id from the appointment
-        $template = ReportTemplate::where('franchise_id', $appointment->franchise_id)->first();
+        $template = ReportTemplate::where('franchises_id', $appointment->franchise_id)->first();
 
         return view('patient.reportview', compact('appointment', 'report', 'testResults', 'template'));
     }
