@@ -3,195 +3,173 @@
 @section('title', 'Patient Dashboard')
 
 @section('content')
-<style>
-    .dashboard-card {
-        border-radius: var(--border-radius);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        border: none;
-        overflow: hidden;
-    }
-
-    .dashboard-title {
-        color: var(--secondary-color);
-        font-weight: 600;
-    }
-
-    .table-responsive {
-        border-radius: var(--border-radius);
-    }
-
-    .custom-table {
-        margin-bottom: 0;
-        border-collapse: separate;
-        border-spacing: 0;
-    }
-
-    .custom-table thead th {
-        background-color: var(--light-gray);
-        color: #495057;
-        font-weight: 600;
-        padding: 1rem;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border: none;
-        white-space: nowrap;
-    }
-
-    .franchise-cell {
-        border-left: 4px solid var(--primary-color) !important;
-    }
-
-    .test-cell {
-        border-left: 4px solid var(--accent-color) !important;
-    }
-
-    .custom-table tbody td {
-        padding: 1rem;
-        vertical-align: middle;
-        border-top: 1px solid rgba(0, 0, 0, 0.05);
-        color: #495057;
-    }
-
-    .custom-table tbody tr:hover {
-        background-color: rgba(67, 97, 238, 0.05);
-    }
-
-    .id-badge {
-        background-color: #f8f9fa;
-        border-radius: 4px;
-        padding: 0.25rem 0.5rem;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: #495057;
-        display: inline-block;
-    }
-
-    .delete-btn {
-        border-radius: 0.5rem;
-        padding: 0.5rem 1rem;
-        transition: all 0.2s;
-    }
-
-    .delete-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
-    }
-
-    .empty-state {
-        padding: 3rem;
-        text-align: center;
-        color: #6c757d;
-    }
-
-    .empty-state i {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        opacity: 0.5;
-    }
-</style>
 <div class="container py-5">
-    <h2 class="dashboard-title mb-4">Upcoming Tests</h2>
-    <div class="dashboard-card card">
+
+    <!-- Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h4 class="fw-bold text-primary mb-0">
+            <i class="fas fa-calendar-check me-2"></i>Upcoming Tests
+        </h4>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-sm border-0">
         <div class="table-responsive">
-            <table class="custom-table table table-hover align-middle">
-                <thead>
-                    <tr>
-                        <th>Appointment ID</th>
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr class="text-uppercase small text-muted">
+                        <th>Appointment</th>
                         <th>Franchise</th>
                         <th>Location</th>
-                        <th>Test Details</th>
-                        <th>Transaction ID</th>
-                        <th>Scheduled For</th>
+                        <th>Test</th>
+                        <th>Transaction</th>
+                        <th>Scheduled</th>
                         <th>Booked On</th>
-                        <th>Action</th>
+                        <th class="text-center">Action</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     @forelse($pendingappointments as $appointment)
                     <tr>
+
+                        <!-- Appointment ID -->
                         <td>
-                            <span class="id-badge">{{$appointment->appointment_id}}</span>
+                            <span class="badge bg-light text-dark border">
+                                {{ $appointment->appointment_id }}
+                            </span>
                         </td>
-                        <td class="franchise-cell">{{ $appointment->franchise->lab_name ?? 'N/A' }}</td>
-                        <td>{{ $appointment->franchise->lab_location ?? 'N/A' }}</td>
-                        <td class="test-cell">
+
+                        <!-- Franchise -->
+                        <td class="fw-semibold">
+                            {{ $appointment->franchise->lab_name ?? 'N/A' }}
+                        </td>
+
+                        <!-- Location -->
+                        <td class="text-muted">
+                            {{ $appointment->franchise->lab_location ?? 'N/A' }}
+                        </td>
+
+                        <!-- Test -->
+                        <td>
                             <div>
-                                <span class="id-badge">{{$appointment->test_id}}</span>
+                                <span class="badge bg-secondary">
+                                    {{ $appointment->test_id }}
+                                </span>
                             </div>
-                            <div class="mt-1 fw-semibold">{{ $appointment->test->test_name ?? 'N/A' }}</div>
-                        </td>
-                        <td>
-                            <span class="id-badge">{{$appointment->payment->Transaction_id}}</span>
-                        </td>
-                        <td>
-                            <div class="d-flex align-items-center">
-                                <i class="far fa-calendar me-2 text-primary"></i>
-                                <span>{{$appointment->appointment_date}}</span>
+                            <div class="fw-semibold mt-1">
+                                {{ $appointment->test->test_name ?? 'N/A' }}
                             </div>
                         </td>
+
+                        <!-- Transaction -->
                         <td>
-                            <small class="text-muted">{{$appointment->created_at}}</small>
+                            <span class="badge bg-light text-dark border">
+                                {{ $appointment->payment->Transaction_id ?? 'N/A' }}
+                            </span>
                         </td>
+
+                        <!-- Scheduled -->
                         <td>
-                            <form action="{{ route('patient.upcomingtest.delete', $appointment->appointment_id) }}"
-                                method="POST"
-                                onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm delete-btn m-2">
-                                    <i class="fas fa-times-circle me-1"></i> Cancel
+                            <i class="far fa-calendar text-primary me-1"></i>
+                            {{ $appointment->appointment_date }}
+                        </td>
+
+                        <!-- Created -->
+                        <td class="text-muted small">
+                            {{ $appointment->created_at }}
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="text-center">
+
+                            <div class="d-flex flex-column gap-2">
+
+                                <!-- Cancel -->
+                                <form action="{{ route('patient.upcomingtest.delete', $appointment->appointment_id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                        <i class="fas fa-times me-1"></i> Cancel
+                                    </button>
+                                </form>
+
+                                <!-- Reschedule -->
+                                <button class="btn btn-sm btn-outline-primary w-100"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#rescheduleModal{{ $appointment->appointment_id }}">
+                                    <i class="fas fa-edit me-1"></i> Reschedule
                                 </button>
-                            </form>
-                            <button class="btn btn-sm btn-outline-primary m-2" data-bs-toggle="modal"
-                                data-bs-target="#rescheduleModal{{ $appointment->appointment_id }}">
-                                Reschedule
-                            </button>
+
+                            </div>
+
                         </td>
                     </tr>
+
+                    <!-- Modal (Moved INSIDE loop → Fix bug) -->
+                    <div class="modal fade"
+                         id="rescheduleModal{{ $appointment->appointment_id }}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+                            <form method="POST"
+                                  action="{{ route('appointment.reschedule', $appointment->appointment_id) }}">
+
+                                @csrf
+                                @method('PUT')
+
+                                <div class="modal-content">
+
+                                    <div class="modal-header">
+                                        <h6 class="modal-title">
+                                            Reschedule Appointment
+                                        </h6>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        <label class="form-label">New Date & Time</label>
+                                        <input type="datetime-local"
+                                               name="appointment_date"
+                                               class="form-control"
+                                               required>
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-success">
+                                            Update
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                data-bs-dismiss="modal">
+                                            Cancel
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
                     @empty
                     <tr>
-                        <td colspan="8" class="empty-state">
-                            <i class="far fa-calendar-times d-block"></i>
-                            <p class="mb-0">No upcoming appointments scheduled</p>
-                            <small class="text-muted">Your future appointments will appear here</small>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="far fa-calendar-times fs-1 d-block mb-3"></i>
+                            <p class="mb-1 fw-semibold">No upcoming appointments</p>
+                            <small>Your future bookings will appear here</small>
                         </td>
                     </tr>
                     @endforelse
                 </tbody>
+
             </table>
+
         </div>
-    </div>
-</div>
-
-<!-- Modal -->
-<div class="modal fade" id="rescheduleModal{{ $appointment->appointment_id }}" tabindex="-1"
-    aria-labelledby="rescheduleModalLabel{{ $appointment->appointment_id }}" aria-hidden="true">
-    <div class="modal-dialog">
-        <form method="POST" action="{{ route('appointment.reschedule', $appointment->appointment_id) }}">
-            @csrf
-            @method('PUT')
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="rescheduleModalLabel{{ $appointment->appointment_id }}">Reschedule Appointment</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="appointment_date{{ $appointment->appointment_id }}" class="form-label">New Appointment
-                            Date</label>
-                        <input type="datetime-local" name="appointment_date" class="form-control"
-                            id="appointment_date{{ $appointment->appointment_id }}" required>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">Update</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                </div>
-            </div>
-        </form>
     </div>
 </div>
 
