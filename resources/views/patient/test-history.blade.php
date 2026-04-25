@@ -214,7 +214,7 @@
   }
 
   .view-button {
-    background-color: blueviolet;
+    background-color: #2c7be5;
     color: white;
     border: none;
   }
@@ -421,12 +421,12 @@
 <div class="container py-5">
   <div class="page-header">
     <div>
-      <h1 class="page-title">Test History</h1>
-      <p class="text-muted mb-0">View all your past diagnostic tests and results</p>
+      <h1 class="page-title">Medical Test History</h1>
+      <p class="text-muted mb-0">Access your past diagnostic tests, reports, and clinical results</p>
     </div>
     <a href="{{ route('patient.dashboard') }}" class="back-button">
       <i class="fas fa-arrow-left"></i>
-      Back to Dashboard
+      Return to Dashboard
     </a>
   </div>
 
@@ -434,11 +434,11 @@
     <div class="filter-bar">
       <div class="search-input">
         <i class="fas fa-search"></i>
-        <input type="text" placeholder="Search by test name or lab..." id="searchInput">
+        <input type="text" placeholder="Search by test name, lab, or appointment ID..." id="searchInput">
       </div>
       <div class="filter-dropdown">
         <select id="statusFilter">
-          <option value="all">All Status</option>
+          <option value="all">All Statuses</option>
           <option value="completed">Completed</option>
           <option value="pending">Pending</option>
           <option value="cancelled">Cancelled</option>
@@ -446,7 +446,7 @@
       </div>
       <div class="filter-dropdown">
         <select id="dateFilter">
-          <option value="all">All Time</option>
+          <option value="all">All Time Periods</option>
           <option value="last-month">Last Month</option>
           <option value="last-3-months">Last 3 Months</option>
           <option value="last-6-months">Last 6 Months</option>
@@ -462,59 +462,69 @@
         <div>
           <h3 class="test-name">{{$testhistory->test->test_name ?? 'N/A'}}</h3>
           <div class="lab-name">
-            <i class="fas fa-flask"></i>
+            <i class="fas fa-hospital"></i>
             {{ $testhistory->franchise->lab_name ?? 'N/A' }}
           </div>
         </div>
         <div class="test-meta">
           <div class="test-date">
             <i class="far fa-calendar-alt"></i>
-            {{$testhistory->appointment_date}}
+            {{ \Carbon\Carbon::parse($testhistory->appointment_date)->format('d M Y') }}
           </div>
-          <div class="status-badge status-completed">
-            <i class="fas fa-check-circle"></i>
-            {{$testhistory->status}}
+          <div class="status-badge 
+            {{ $testhistory->status === 'completed' ? 'status-completed' : 
+              ($testhistory->status === 'pending' ? 'status-pending' : 'status-cancelled') }}">
+            <i class="fas 
+                {{ $testhistory->status === 'completed' ? 'fa-check-circle' : 
+                  ($testhistory->status === 'pending' ? 'fa-clock' : 'fa-times-circle') }}"></i>
+            {{ ucfirst($testhistory->status) }}
           </div>
         </div>
       </div>
 
       <button class="toggle-details" onclick="toggleDetails(this)">
-        <span>View Test Details</span>
+        <span>View Appointment Details</span>
         <i class="fas fa-chevron-down"></i>
       </button>
 
       <div class="expandable">
         <div class="test-details">
           <div class="detail-group">
-            <div class="detail-label">Appointment ID</div>
+            <div class="detail-label">Appointment Code</div>
             <div class="detail-value">{{$testhistory->appointment_id}}</div>
           </div>
           <div class="detail-group">
-            <div class="detail-label">Payment ID</div>
+            <div class="detail-label">Transaction ID</div>
             <div class="detail-value">{{$testhistory->payment->Transaction_id}}</div>
           </div>
           <div class="detail-group">
-            <div class="detail-label">Test Price</div>
-            <div class="detail-value highlight">₹{{ $testhistory->test->price ?? 'N/A' }}</div>
+            <div class="detail-label">Test Fee</div>
+            <div class="detail-value highlight">₹{{ $testhistory->test->price ?? 'N/A' }} <span
+                class="text-muted small">INR</span></div>
           </div>
           <div class="detail-group">
-            <div class="detail-label">Doctor Referral</div>
+            <div class="detail-label">Referring Physician</div>
             @if($testhistory->report)
             <div class="detail-value">{{$testhistory->report->doctore_referral}}</div>
             @else
-            <span class="detail-value">Report Not Uploaded Yet</span>
+            <span class="detail-value">Report Not Available Yet</span>
             @endif
           </div>
         </div>
 
         <div class="action-buttons">
           @if($testhistory->report)
-          <a class="btn btn-sm btn-primary" href="{{ route('patient.report.view', $testhistory->appointment_id) }}">
-            View Report
+          <a class="btn btn-sm btn-primary rounded-pill px-3"
+            href="{{ route('patient.report.view', $testhistory->appointment_id) }}">
+            View Diagnostic Report
           </a>
 
           @else
-          <span class="alert alert-danger">Report Not Uploaded Yet</span>
+          <div class="empty-state">
+            <i class="fas fa-file-medical"></i>
+            <div class="empty-state-text">No Medical History Available</div>
+            <p class="text-muted small">Your completed diagnostic tests will appear here</p>
+          </div>
           @endif
         </div>
       </div>
