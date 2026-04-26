@@ -356,7 +356,7 @@ class patientcontoller extends Controller
              ->firstOrFail();
          $report = Report::where('appointment_id', $appointmentId)->firstOrFail();
          $testResults = TestResult::where('report_id', $report->id)->get();
-         $template = ReportTemplate::where('franchise_id', $appointment->franchise_id)->first();
+         $template = ReportTemplate::where('franchises_id', $appointment->franchise_id)->first();
         $pdf = Pdf::loadView('pdf.report-pdf', compact('report', 'appointment', 'testResults', 'template'))
             ->setPaper('A4', 'portrait');
 
